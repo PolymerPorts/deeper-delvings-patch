@@ -13,12 +13,16 @@ import me.pajic.deeper_delvings.block.VesselBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.function.BiConsumer;
+import java.util.function.Function;
 
 @Mixin(ModBlocks.class)
 public class ModBlocksMixin {
@@ -28,6 +32,11 @@ public class ModBlocksMixin {
             polymerify(key, item);
             registrar.accept(key, item);
         };
+    }
+
+    @Inject(method = "create(Ljava/lang/String;Ljava/util/function/Function;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)Lnet/minecraft/world/level/block/Block;", at = @At("HEAD"))
+    private static void occlusionBeNot(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties, CallbackInfoReturnable<Block> cir) {
+        properties.noOcclusion();
     }
 
     @Unique
