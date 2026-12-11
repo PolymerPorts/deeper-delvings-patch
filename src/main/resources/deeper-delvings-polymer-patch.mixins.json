@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "eu.pb4.deeperdelvingspatch.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "mod.LivingEntityMixin",
+    "mod.ModBlockEntitiesMixin",
+    "mod.ModBlocksMixin",
+    "mod.ModChestBlockEntityMixin",
+    "mod.ModEntitiesMixin",
+    "mod.ModItemsMixin",
+    "mod.VesselBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

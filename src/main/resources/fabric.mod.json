@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "deeper-delvings-polymer-patch",
+	"version": "${version}",
+	"name": "Polymer Patch for Deeper Delvings",
+	"description": "Polymer Patch for Deeper Delvings",
+	"authors": [
+		"Patbox"
+	],
+	"contact": {
+		"homepage": "https://pb4.eu",
+		"sources": "https://github.com/PolymerPorts/deeper-delvings-patch"
+	},
+	"license": "LGPLv3",
+	"icon": "assets/deeper-delvings-patch/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+          "eu.pb4.deeperdelvingspatch.impl.DeeperDelvingsPolymerPatch"
+		]
+	},
+	"mixins": [
+		"deeper-delvings-polymer-patch.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.0",
+		"deeper_delvings": ">=2.0.0",
+		"minecraft": ">=26.3 <26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
