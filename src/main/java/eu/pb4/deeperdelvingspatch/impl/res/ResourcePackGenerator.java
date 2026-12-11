@@ -81,7 +81,7 @@ public class ResourcePackGenerator {
         builder.addResourceConverter(((string, resource) -> {
             if (!string.contains("_uvlock_")) {
                 for (var expandable : EXPANDABLE) {
-                    if (string.contains(expandable) && string.startsWith("assets/`deeper_delvings/models/block/")) {
+                    if (string.contains(expandable) && string.startsWith("assets/deeper_delvings/models/block/")) {
                         var asset = ModelAsset.fromJson(Objects.requireNonNull(resource.asString()));
                         return PackResource.fromAsset(new ModelAsset(asset.parent().map(x -> id(x.getPath())), asset.elements(), asset.textures(), asset.display(), asset.guiLight(), asset.ambientOcclusion()));
                     }
